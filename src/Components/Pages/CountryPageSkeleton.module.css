@@ -1,0 +1,134 @@
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -700px 0;
+  }
+  100% {
+    background-position: 700px 0;
+  }
+}
+
+.shimmer,
+.flag,
+.title,
+.subtitle,
+.tags span,
+.card,
+.mapTitle,
+.mapButtons div,
+.borderTitle,
+.borderList span {
+  background: linear-gradient(
+    90deg,
+    var(--shimmer-base) 25%,
+    var(--shimmer-highlight) 37%,
+    var(--shimmer-base) 63%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.1s linear infinite;
+}
+
+.hero {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.flag {
+  width: 220px;
+  height: 140px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.heroInfo {
+  flex: 1;
+}
+
+.title {
+  height: 28px;
+  width: 240px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+.subtitle {
+  height: 18px;
+  width: 180px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.tags {
+  display: flex;
+  gap: 10px;
+}
+
+.tags span {
+  width: 90px;
+  height: 28px;
+  border-radius: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.card {
+  height: 80px;
+  border-radius: 12px;
+}
+
+.maps {
+  margin-bottom: 40px;
+}
+
+.mapTitle {
+  width: 140px;
+  height: 24px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.mapButtons {
+  display: flex;
+  gap: 15px;
+}
+
+.mapButtons div {
+  width: 140px;
+  height: 40px;
+  border-radius: 8px;
+}
+
+.borders {
+  margin-top: 20px;
+}
+
+.borderTitle {
+  width: 180px;
+  height: 24px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.borderList {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.borderList span {
+  width: 80px;
+  height: 28px;
+  border-radius: 20px;
+}

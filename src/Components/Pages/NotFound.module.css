@@ -1,0 +1,309 @@
+.wrapper {
+  min-height: calc(100vh - 150px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, var(--bg-color) 0%, var(--surface-color) 100%);
+}
+
+.blurOne,
+.blurTwo {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.blurOne {
+  width: 280px;
+  height: 280px;
+  background: rgba(59, 130, 246, 0.14);
+  top: 60px;
+  left: -90px;
+}
+
+.blurTwo {
+  width: 320px;
+  height: 320px;
+  background: rgba(168, 85, 247, 0.12);
+  bottom: -120px;
+  right: -100px;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 720px;
+  background: color-mix(in srgb, var(--surface-color) 88%, transparent);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-color);
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft-hover);
+  padding: 56px 42px 34px;
+  text-align: center;
+}
+
+.topBadge {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 18px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  box-shadow: 0 12px 28px rgba(79, 70, 229, 0.24);
+}
+
+.tag {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--accent-color);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+}
+
+.code {
+  margin: 0;
+  font-size: clamp(4.8rem, 12vw, 7.2rem);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -3px;
+  color: var(--text-color);
+}
+
+.title {
+  margin: 18px 0 14px;
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.text {
+  max-width: 560px;
+  margin: 0 auto 30px;
+  color: var(--muted-text);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.primaryBtn,
+.secondaryBtn {
+  min-width: 210px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    border-color 0.14s ease,
+    background-color 0.14s ease;
+}
+
+.primaryBtn {
+  color: white;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
+}
+
+.primaryBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.28);
+}
+
+.secondaryBtn {
+  color: var(--text-color);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+}
+
+.secondaryBtn:hover {
+  transform: translateY(-2px);
+  background: var(--tag-bg);
+  box-shadow: var(--shadow-soft);
+}
+
+.bottomNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-text);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .wrapper {
+    min-height: calc(100vh - 130px);
+    padding: 36px 16px;
+  }
+
+  .card {
+    max-width: 100%;
+    padding: 42px 24px 28px;
+    border-radius: 22px;
+  }
+
+  .topBadge {
+    width: 70px;
+    height: 70px;
+    border-radius: 18px;
+    margin-bottom: 16px;
+  }
+
+  .title {
+    margin-top: 16px;
+  }
+
+  .text {
+    font-size: 0.96rem;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .primaryBtn,
+  .secondaryBtn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .blurOne {
+    width: 220px;
+    height: 220px;
+    left: -100px;
+    top: 80px;
+  }
+
+  .blurTwo {
+    width: 240px;
+    height: 240px;
+    right: -110px;
+    bottom: -80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrapper {
+    min-height: calc(100vh - 120px);
+    padding: 24px 12px;
+  }
+
+  .card {
+    padding: 30px 16px 22px;
+    border-radius: 18px;
+  }
+
+  .topBadge {
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+  }
+
+  .tag {
+    font-size: 0.78rem;
+    padding: 7px 12px;
+    margin-bottom: 14px;
+  }
+
+  .code {
+    font-size: clamp(3.9rem, 18vw, 5rem);
+    letter-spacing: -2px;
+  }
+
+  .title {
+    font-size: 1.7rem;
+    line-height: 1.2;
+    margin: 14px 0 12px;
+  }
+
+  .text {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+
+  .actions {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .primaryBtn,
+  .secondaryBtn {
+    padding: 13px 14px;
+    border-radius: 12px;
+    font-size: 0.94rem;
+  }
+
+  .bottomNote {
+    font-size: 0.84rem;
+  }
+
+  .blurOne {
+    width: 150px;
+    height: 150px;
+    top: 70px;
+    left: -70px;
+    filter: blur(12px);
+  }
+
+  .blurTwo {
+    width: 180px;
+    height: 180px;
+    right: -80px;
+    bottom: -50px;
+    filter: blur(12px);
+  }
+}
+
+@media (max-width: 360px) {
+  .card {
+    padding: 26px 14px 20px;
+  }
+
+  .title {
+    font-size: 1.45rem;
+  }
+
+  .text {
+    font-size: 0.86rem;
+  }
+
+  .primaryBtn,
+  .secondaryBtn {
+    font-size: 0.9rem;
+    padding: 12px 12px;
+  }
+}

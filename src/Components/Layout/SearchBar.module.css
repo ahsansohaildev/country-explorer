@@ -1,0 +1,44 @@
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 380px);
+  background: var(--surface-color);
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-soft);
+  transition:
+    border-color 0.14s ease,
+    box-shadow 0.14s ease,
+    transform 0.12s ease,
+    background-color 0.14s ease;
+}
+
+.searchBox:hover {
+  border-color: var(--accent-color);
+  box-shadow: var(--shadow-soft-hover);
+}
+
+.searchBox:focus-within {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.searchBox input {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  width: 100%;
+  background: transparent;
+  color: var(--text-color);
+}
+
+.searchBox input::placeholder {
+  color: var(--muted-text);
+}
+
+.icon {
+  color: var(--muted-text);
+  flex-shrink: 0;
+}

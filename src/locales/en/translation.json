@@ -1,0 +1,15 @@
+{
+  "appTitle": "CountryExplorer",
+  "home": "Home",
+  "about": "About",
+  "menu": "Menu",
+  "searchPlaceholder": "Search for a country...",
+  "filterByRegion": "Filter by Region",
+  "back": "Back",
+  "currency": "Currency",
+  "region": "Region",
+  "capital": "Capital",
+  "population": "Population",
+  "languages": "Languages",
+  "subRegion": "Sub Region"
+}

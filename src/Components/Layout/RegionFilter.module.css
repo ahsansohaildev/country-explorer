@@ -1,0 +1,50 @@
+.filterBox {
+  position: relative;
+  width: 220px;
+}
+
+.filterBox::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--text-color);
+  border-bottom: 2px solid var(--text-color);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.filterBox select {
+  width: 100%;
+  padding: 14px 42px 14px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--surface-color);
+  color: var(--text-color);
+  box-shadow: var(--shadow-soft);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  transition:
+    border-color 0.14s ease,
+    box-shadow 0.14s ease,
+    transform 0.12s ease,
+    background-color 0.14s ease;
+}
+
+.filterBox select:hover {
+  border-color: var(--accent-color);
+  box-shadow: var(--shadow-soft-hover);
+}
+
+.filterBox select:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
