@@ -16,34 +16,46 @@ import { useEffect, useState } from "react";
 import CountryPageSkeleton from "./CountryPageSkeleton";
 
 export default function CountryPage() {
-  useDocumentMeta(
-    Country?.name?.common
-      ? `${Country.name.common} | World Countries Explorer`
-      : "Country Details | World Countries Explorer",
-    Country?.name?.common
-      ? `Explore detailed information about ${Country.name.common}, including capital, population, region, currency, languages, maps, and bordering countries.`
-      : "Explore detailed country information including capital, population, region, currency, languages, maps, and bordering countries."
-  );
   const params = useParams();
   const navigate = useNavigate();
 
-  const [Country, setCountry] = useState(null);
+  const countryName = decodeURIComponent(params.countryname || "");
+
+  const [country, setCountry] = useState(null);
   const [borderCountries, setBorderCountries] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  useDocumentMeta(
+    country?.name?.common
+      ? `${country.name.common} | World Countries Explorer`
+      : "Country Details | World Countries Explorer",
+    country?.name?.common
+      ? `Explore detailed information about ${country.name.common}, including capital, population, region, currency, languages, maps, and bordering countries.`
+      : "Explore detailed country information including capital, population, region, currency, languages, maps, and bordering countries."
+  );
 
   useEffect(() => {
     async function fetchCountry() {
       try {
+        setLoading(true);
+        setBorderCountries([]);
+
         const res = await fetch(
-          `https://restcountries.com/v3.1/name/${params.countryname}`
+          `https://restcountries.com/v3.1/name/${encodeURIComponent(
+            countryName
+          )}`
         );
+
+        if (!res.ok) {
+          throw new Error("Country not found");
+        }
 
         const data = await res.json();
         const countryData = data[0];
 
         setCountry(countryData);
 
-        if (countryData.borders) {
+        if (countryData?.borders?.length > 0) {
           const borderRes = await fetch(
             `https://restcountries.com/v3.1/alpha?codes=${countryData.borders.join(
               ","
@@ -53,19 +65,37 @@ export default function CountryPage() {
           const borderData = await borderRes.json();
           setBorderCountries(borderData);
         }
-
-        setLoading(false);
       } catch (error) {
         console.error("Error fetching country:", error);
+        setCountry(null);
+        setBorderCountries([]);
+      } finally {
         setLoading(false);
       }
     }
 
     fetchCountry();
-  }, [params.countryname]);
+  }, [countryName]);
 
   if (loading) {
     return <CountryPageSkeleton />;
+  }
+
+  if (!country) {
+    return (
+      <div className={styles.container}>
+        <button
+          type="button"
+          className={styles.backBtn}
+          onClick={() => navigate(-1)}
+        >
+          <ArrowLeft size={18} />
+          <span>Back</span>
+        </button>
+
+        <h2>Country not found</h2>
+      </div>
+    );
   }
 
   return (
@@ -79,32 +109,30 @@ export default function CountryPage() {
         <span>Back</span>
       </button>
 
-      {/* HERO SECTION */}
       <section className={styles.hero}>
         <img
-          src={Country?.flags?.svg}
-          alt={Country?.name?.common}
+          src={country?.flags?.svg}
+          alt={country?.name?.common}
           className={styles.flag}
         />
 
         <div className={styles.heroInfo}>
-          <h1>{Country?.name?.common}</h1>
-          <p>{Country?.name?.official}</p>
+          <h1>{country?.name?.common}</h1>
+          <p>{country?.name?.official}</p>
 
           <div className={styles.tags}>
-            <span>{Country?.region}</span>
-            <span>{Country?.subregion}</span>
+            <span>{country?.region}</span>
+            <span>{country?.subregion || "N/A"}</span>
           </div>
         </div>
       </section>
 
-      {/* COUNTRY INFO CARDS */}
       <section className={styles.grid}>
         <div className={styles.card}>
           <MapPin size={20} />
           <div>
             <h4>Capital</h4>
-            <p>{Country?.capital?.[0]}</p>
+            <p>{country?.capital?.[0] || "N/A"}</p>
           </div>
         </div>
 
@@ -112,7 +140,7 @@ export default function CountryPage() {
           <Users size={20} />
           <div>
             <h4>Population</h4>
-            <p>{Country?.population}</p>
+            <p>{country?.population?.toLocaleString() || "N/A"}</p>
           </div>
         </div>
 
@@ -120,7 +148,7 @@ export default function CountryPage() {
           <Globe size={20} />
           <div>
             <h4>Region</h4>
-            <p>{Country?.region}</p>
+            <p>{country?.region || "N/A"}</p>
           </div>
         </div>
 
@@ -128,7 +156,7 @@ export default function CountryPage() {
           <Clock size={20} />
           <div>
             <h4>Timezone</h4>
-            <p>{Country?.timezones?.[0]}</p>
+            <p>{country?.timezones?.[0] || "N/A"}</p>
           </div>
         </div>
 
@@ -136,7 +164,7 @@ export default function CountryPage() {
           <Coins size={20} />
           <div>
             <h4>Currency</h4>
-            <p>{Object.values(Country?.currencies || {})[0]?.name}</p>
+            <p>{Object.values(country?.currencies || {})[0]?.name || "N/A"}</p>
           </div>
         </div>
 
@@ -144,7 +172,7 @@ export default function CountryPage() {
           <Languages size={20} />
           <div>
             <h4>Languages</h4>
-            <p>{Object.values(Country?.languages || {})[0]}</p>
+            <p>{Object.values(country?.languages || {}).join(", ") || "N/A"}</p>
           </div>
         </div>
 
@@ -152,7 +180,7 @@ export default function CountryPage() {
           <Car size={20} />
           <div>
             <h4>Driving Side</h4>
-            <p>{Country?.car?.side}</p>
+            <p>{country?.car?.side || "N/A"}</p>
           </div>
         </div>
 
@@ -160,12 +188,11 @@ export default function CountryPage() {
           <Globe size={20} />
           <div>
             <h4>Area</h4>
-            <p>{Country?.area} km²</p>
+            <p>{country?.area ? `${country.area.toLocaleString()} km²` : "N/A"}</p>
           </div>
         </div>
       </section>
 
-      {/* MAP LINKS */}
       <section className={styles.maps}>
         <h2>
           <Map size={20} />
@@ -173,12 +200,12 @@ export default function CountryPage() {
         </h2>
 
         <div className={styles.mapButtons}>
-          <a href={Country?.maps?.googleMaps} target="_blank" rel="noreferrer">
+          <a href={country?.maps?.googleMaps} target="_blank" rel="noreferrer">
             Google Maps
           </a>
 
           <a
-            href={Country?.maps?.openStreetMaps}
+            href={country?.maps?.openStreetMaps}
             target="_blank"
             rel="noreferrer"
           >
@@ -187,7 +214,6 @@ export default function CountryPage() {
         </div>
       </section>
 
-      {/* BORDER COUNTRIES */}
       <section className={styles.borders}>
         <h2>Border Countries</h2>
 
@@ -196,7 +222,7 @@ export default function CountryPage() {
             borderCountries.map((border) => (
               <Link
                 key={border.cca3}
-                to={`/country/${border.name.common}`}
+                to={`/country/${encodeURIComponent(border.name.common)}`}
                 className={styles.borderBtn}
               >
                 {border.name.common}
